@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moveto - Moving Services</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo">Moveto</h1>
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="quote-btn">Get a Quote</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Move Smarter <br> With Moveto!</h1>
+      <p>Reliable and efficient moving services for homes and businesses. Transparent pricing, trained staff, and friendly support.</p>
+      <button class="discover-btn">Discover More</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115" alt="Movers">
+    </div>
+  </section>
+
+  <!-- Estimate -->
+  <section class="estimate">
+    <h3>Get Your Free Moving Estimate</h3>
+    <div class="estimate-form">
+      <input type="text" placeholder="Enter ZIP" />
+      <input type="text" placeholder="Move Date" />
+      <button>Submit</button>
+    </div>
+  </section>
+
+  <!-- About / Features -->
+  <section id="about" class="features">
+    <h2>Client Satisfaction Is Our Primary Focus</h2>
+    <p>We put customers first — clear pricing, punctual teams, and careful handling.</p>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>Quality & Satisfaction</h3>
+        <p>Trained staff and secure handling.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Security & Reliability</h3>
+        <p>Insurance-backed moves.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Flexibility & Advice</h3>
+        <p>Custom plans for your schedule.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Cutting-edge Solutions</h3>
+        <p>Track your shipment online.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <h2>Professional Services Ready For Your Moving Plan</h2>
+    <p>Choose the service that suits your move — fast, secure, and affordable.</p>
+    <div class="service-grid">
+      <div class="service-box">
+        <h3>International Moves</h3>
+        <p>Door-to-door global relocation.</p>
+      </div>
+      <div class="service-box">
+        <h3>Domestic Moves</h3>
+        <p>Smooth city-to-city transitions.</p>
+      </div>
+      <div class="service-box">
+        <h3>Office Moves</h3>
+        <p>Minimize downtime for businesses.</p>
+      </div>
+      <div class="service-box">
+        <h3>Vehicle Transfer</h3>
+        <p>Secure transport for cars and bikes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have a question or need a custom quote? We’d love to hear from you.</p>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>Moveto</h3>
+    <p>Trusted moving partner with great reviews and professional teams.</p>
+    <p class="copy">© 2025 Moveto. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (scrollY >= sectionTop) current = section.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
